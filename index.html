@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Agent Quality Review Workflow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="panel input">
+      <p class="eyebrow">Human-in-the-loop AI QA</p>
+      <h1>AI Agent Quality Review Workflow</h1>
+
+      <label>Customer Context
+        <textarea id="context"></textarea>
+      </label>
+      <label>Expected Answer / Ground Truth
+        <textarea id="expected"></textarea>
+      </label>
+      <label>Agent Response
+        <textarea id="response"></textarea>
+      </label>
+      <label>Policy / Escalation Notes
+        <textarea id="policy"></textarea>
+      </label>
+
+      <div class="actions">
+        <button id="sample">Load Sample</button>
+        <button id="review" class="primary">Review Output</button>
+        <button id="clear">Clear</button>
+      </div>
+    </section>
+
+    <section class="panel output">
+      <div class="metrics">
+        <div><span>Quality Score</span><strong id="score">--</strong></div>
+        <div><span>Severity</span><strong id="severity">--</strong></div>
+        <div><span>Escalate?</span><strong id="escalate">--</strong></div>
+      </div>
+
+      <section class="card">
+        <h2>Risk Labels</h2>
+        <pre id="labels"></pre>
+      </section>
+      <section class="card">
+        <h2>QA Report</h2>
+        <pre id="report"></pre>
+      </section>
+      <section class="card">
+        <h2>Engineering Issue Row</h2>
+        <pre id="issue"></pre>
+      </section>
+    </section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
